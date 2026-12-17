@@ -1,0 +1,30 @@
+{
+  "name": "nawy-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "العب مع ناوي: لعبة جري وقفز PWA عربية، مبنية على نظام تصميم ناوي. بدون مكتبات وقت التشغيل، وبدون bundler.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "test": "node --test tests/unit/*.test.cjs",
+    "test:browser": "npm run build && node --test tests/browser/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "playwright": "^1.64.0",
+    "prettier": "^3.9.10",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

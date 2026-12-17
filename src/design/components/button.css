@@ -1,0 +1,68 @@
+/* .run-btn  variants: --primary (default), --secondary, --ghost. States: hover, active (pressed), focus-visible, disabled. */
+.run-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nawy-space-2);
+  width: 100%;
+  min-height: var(--run-target);
+  margin-block-start: var(--nawy-space-4);
+  padding: 0.8rem 1.75rem;
+  font: 900 var(--nawy-font-size-md)/1.2 var(--run-font-ui);
+  letter-spacing: 0.2px;
+  color: var(--run-color-on-primary);
+  background: var(--run-color-primary);
+  border: var(--run-outline-width-thin) solid var(--run-color-ink);
+  border-radius: var(--run-radius-control);
+  box-shadow: 0 var(--run-shadow-press) 0 var(--run-color-primary-edge);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    transform var(--run-duration-press) ease,
+    box-shadow var(--run-duration-press) ease,
+    filter var(--run-duration-fast) ease;
+}
+.run-btn:hover {
+  filter: brightness(1.06);
+}
+.run-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--run-color-primary-edge);
+}
+.run-btn--secondary {
+  color: var(--run-color-ink);
+  background: var(--run-color-paper);
+  box-shadow: 0 var(--run-shadow-press) 0 var(--run-color-ink);
+}
+.run-btn--secondary:active {
+  box-shadow: 0 1px 0 var(--run-color-ink);
+}
+.run-btn--ghost {
+  color: var(--run-color-text);
+  background: var(--run-color-sunken);
+  border: 0;
+  box-shadow: none;
+  font-size: var(--nawy-font-size-sm);
+  margin-block-start: 0;
+}
+.run-btn--ghost:active {
+  transform: scale(0.97);
+  box-shadow: none;
+}
+.run-btn--share {
+  border: 0;
+  box-shadow: var(--run-shadow-primary);
+  margin-block-start: 0;
+}
+.run-btn--share:active {
+  transform: scale(0.97);
+  box-shadow: var(--run-shadow-primary);
+}
+.run-btn[hidden] {
+  display: none;
+}
+.run-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

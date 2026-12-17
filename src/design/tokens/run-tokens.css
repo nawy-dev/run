@@ -1,0 +1,92 @@
+/* Nawy Run game tokens. Layer 2 on top of nawy-tokens.css (the shared Nawy design system).
+   Rule: components read only --run-* tokens; --run-* map to --nawy-* wherever a shared token exists.
+   Raw colours appear in this file only (a test enforces it). */
+:root {
+  /* Colour: identity */
+  --run-color-primary: var(--nawy-color-brand-hover); /* #2F6CEB: white text passes AA (the brand #3D7BFF does not) */
+  --run-color-primary-edge: var(--nawy-color-brand-pressed);
+  --run-color-on-primary: #ffffff;
+  --run-color-brand-text: var(--nawy-color-brand-pressed); /* brand-coloured words on light surfaces */
+
+  /* Colour: neutrals (light is the default: the stage is a daytime scene) */
+  --run-color-ink: #0f172a; /* outlines, strong text */
+  --run-color-text: #1e293b; /* HUD text over the sky */
+  --run-color-text-muted: #546378; /* secondary text on paper */
+  --run-color-paper: #ffffff; /* cards */
+  --run-color-sunken: #f1f5f9; /* quiet buttons, wells */
+  --run-color-scrim: rgb(255 255 255 / 35%);
+  --run-color-scrim-strong: rgb(10 20 40 / 72%);
+  --run-color-glass: rgb(255 255 255 / 80%);
+  --run-color-sky: #c5e0f7; /* page background = scene sky */
+  --run-color-danger: #c62828;
+  --run-color-reward: #8a4a06; /* stars and magnet text on the sky, AA */
+  --run-color-success: #0f7a4f;
+  --run-color-badge-bg: #fff7e6;
+  --run-color-badge-text: #7a4a08;
+  --run-color-preview-from: #eef5ff;
+  --run-color-preview-to: #dceaff;
+  --run-color-star: #fbbf24; /* decorative stars on the dialog */
+
+  /* Outline and elevation: the "sticker" look of game chrome (deviation D2, see docs/DESIGN.md) */
+  --run-outline-width: 3px;
+  --run-outline-width-thin: 2.5px;
+  --run-shadow-press: 5px; /* hard drop height of buttons */
+  --run-shadow-soft: 0 6px 16px rgb(20 45 80 / 14%);
+  --run-shadow-card: 0 7px 0 var(--run-color-ink), 0 16px 34px rgb(15 23 42 / 20%);
+  --run-shadow-modal: 0 30px 80px rgb(10 20 40 / 40%);
+  --run-shadow-primary: 0 8px 20px rgb(47 108 235 / 32%);
+  --run-shadow-preview: 0 8px 24px rgb(10 30 70 / 22%);
+
+  /* Shape */
+  --run-radius-control: var(--nawy-radius-lg); /* 16px */
+  --run-radius-card: 1.75rem; /* 28px */
+  --run-radius-pill: var(--nawy-radius-pill);
+
+  /* Type roles */
+  --run-font-ui: var(--nawy-font-family);
+  --run-font-display: "Handjet", var(--nawy-font-family);
+  --run-font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --run-font-numeric: "Px Digits", var(--nawy-font-family);
+
+  /* Size: touch target, WCAG 2.5.8 and the Nawy minimum */
+  --run-target: 2.75rem; /* 44px */
+  --run-target-compact: 2.25rem; /* 36px, landscape phones */
+
+  /* Layers */
+  --run-z-overlay: 10;
+  --run-z-hud: 20;
+  --run-z-bubble: 40;
+  --run-z-toast: 45;
+  --run-z-chrome: 50;
+  --run-z-modal: 100;
+
+  /* Motion */
+  --run-duration-press: 80ms;
+  --run-duration-fast: var(--nawy-duration-fast);
+  --run-duration-base: var(--nawy-duration-normal);
+  --run-duration-slow: 320ms;
+  --run-ease-out: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+/* Dark UI: same roles, night values. Opt in with data-theme="dark" on any container. */
+[data-theme="dark"] {
+  --run-color-primary: var(--nawy-color-brand);
+  --run-color-primary-edge: var(--nawy-color-brand-pressed);
+  --run-color-brand-text: #8fb3ff;
+  --run-color-ink: #f2f4f7;
+  --run-color-text: #f2f4f7;
+  --run-color-text-muted: #a9b2c0;
+  --run-color-paper: var(--nawy-color-surface-elevated);
+  --run-color-sunken: #263140;
+  --run-color-scrim: rgb(0 0 0 / 40%);
+  --run-color-glass: rgb(21 27 35 / 82%);
+  --run-color-sky: #101a2b;
+  --run-color-danger: #ff8a80;
+  --run-color-reward: #f5c76a;
+  --run-color-success: #5fd3a0;
+  --run-color-badge-bg: #3a2c10;
+  --run-color-badge-text: #f5c76a;
+  --run-color-preview-from: #1c2430;
+  --run-color-preview-to: #151b23;
+  --run-shadow-card: 0 7px 0 #000, 0 16px 34px rgb(0 0 0 / 40%);
+}

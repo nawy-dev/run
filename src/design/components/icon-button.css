@@ -1,0 +1,41 @@
+/* .run-icon-btn: round icon-only button, always labelled with aria-label. Variants: --danger. */
+.run-icon-btn {
+  width: var(--run-target);
+  height: var(--run-target);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--run-color-ink);
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition:
+    transform var(--run-duration-fast) ease,
+    background var(--run-duration-base) ease;
+}
+.run-icon-btn:hover {
+  background: var(--run-color-sunken);
+}
+.run-icon-btn:active {
+  transform: scale(0.86);
+  background: var(--run-color-sunken);
+}
+.run-icon-btn--danger {
+  color: var(--run-color-danger);
+}
+.run-icon-btn--close {
+  position: absolute;
+  inset-block-start: var(--nawy-space-3);
+  inset-inline-end: var(--nawy-space-3);
+  background: var(--run-color-sunken);
+  color: var(--run-color-text-muted);
+  z-index: 5;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .run-icon-btn {
+    width: var(--run-target-compact);
+    height: var(--run-target-compact);
+  }
+}

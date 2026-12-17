@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>معرض نظام تصميم ناوي ران</title>
+    <link rel="stylesheet" href="../app.css" />
+    <style>
+      /* أنماط المعرض فقط: ما بتتشحنش مع اللعبة */
+      html,
+      body {
+        position: static;
+        overflow: auto;
+        height: auto;
+        background: var(--run-color-paper);
+        color: var(--run-color-ink);
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      body {
+        font-family: var(--run-font-ui);
+        padding: var(--nawy-space-5);
+        max-width: 960px;
+        margin-inline: auto;
+      }
+      h1 {
+        font-size: var(--nawy-font-size-xl);
+        margin: 0 0 var(--nawy-space-2);
+      }
+      h2 {
+        font-size: var(--nawy-font-size-lg);
+        margin: var(--nawy-space-6) 0 var(--nawy-space-3);
+        border-block-end: 2px solid var(--run-color-sunken);
+        padding-block-end: var(--nawy-space-2);
+      }
+      p.lead {
+        color: var(--run-color-text-muted);
+        margin: 0 0 var(--nawy-space-4);
+      }
+      .bar {
+        display: flex;
+        gap: var(--nawy-space-2);
+        flex-wrap: wrap;
+        margin-block: var(--nawy-space-3);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: var(--nawy-space-3);
+      }
+      .sw {
+        border: 1px solid var(--run-color-sunken);
+        border-radius: var(--nawy-radius-md);
+        overflow: hidden;
+        font-size: 0.75rem;
+      }
+      .sw i {
+        display: block;
+        height: 44px;
+      }
+      .sw span {
+        display: block;
+        padding: 6px 8px;
+        direction: ltr;
+        text-align: start;
+      }
+      .cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        padding: var(--nawy-space-3);
+        border: 1px solid var(--run-color-sunken);
+        border-radius: var(--nawy-radius-md);
+        font-size: 0.6875rem;
+        direction: ltr;
+      }
+      .cell .run-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+      .stagebox {
+        position: relative;
+        height: 240px;
+        border-radius: var(--nawy-radius-lg);
+        background: var(--run-color-sky);
+        overflow: hidden;
+      }
+      .row .run-btn,
+      .bar .run-btn {
+        width: auto;
+        padding-inline: var(--nawy-space-5);
+      }
+      .row {
+        display: flex;
+        gap: var(--nawy-space-3);
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .stagebox .run-overlay,
+      .stagebox .run-toast,
+      .stagebox .run-bubble,
+      .stagebox .run-toolbar,
+      .stagebox .run-hud,
+      .stagebox .run-topbar {
+        position: absolute;
+      }
+    </style>
+  </head>
+  <body class="gallery">
+    <h1>نظام تصميم «العب مع ناوي»</h1>
+    <p class="lead">
+      طبقة لعبة فوق <a href="https://github.com/nawy-dev/design-system">نظام تصميم ناوي</a>. كل المكوّنات تقرأ توكنز
+      <code>--run-*</code> فقط. الخطوات في <code>docs/DESIGN.md</code>.
+    </p>
+    <div class="bar">
+      <button class="run-btn run-btn--secondary" data-act="theme" type="button">وضع داكن / فاتح</button>
+      <button class="run-btn run-btn--secondary" data-act="dir" type="button">RTL / LTR</button>
+    </div>
+
+    <h2>الألوان</h2>
+    <div class="grid" id="colors"></div>
+
+    <h2>الخطوط</h2>
+    <div class="row">
+      <span style="font: var(--nawy-font-size-xl)/1.3 var(--run-font-ui); font-weight: 900">Cairo: واجهة وعناوين</span>
+      <span style="font: 2.125rem/1.1 var(--run-font-display)">Handjet: ناوي جاهز؟</span>
+      <span style="font: 0.875rem/1.4 var(--run-font-pixel)">12345 Pixel</span>
+    </div>
+
+    <h2>الأيقونات (Material Symbols Outlined)</h2>
+    <div class="grid" id="icons"></div>
+
+    <h2>الأزرار</h2>
+    <div class="row">
+      <button class="run-btn" type="button" data-icon="replay">حاول تاني</button>
+      <button class="run-btn run-btn--secondary" type="button" data-icon="ios_share">شارك نتيجتك</button>
+      <button class="run-btn run-btn--ghost" type="button" data-icon="download">احفظ الصورة</button>
+      <button class="run-btn" type="button" disabled>معطّل</button>
+      <button class="run-icon-btn" type="button" data-icon="pause" aria-label="إيقاف"></button>
+      <button class="run-icon-btn run-icon-btn--danger" type="button" data-icon="arrow_back" aria-label="رجوع"></button>
+    </div>
+
+    <h2>شريط الأدوات والتوست</h2>
+    <div class="stagebox">
+      <nav class="run-toolbar" aria-label="أدوات">
+        <button
+          class="run-icon-btn run-icon-btn--danger"
+          type="button"
+          data-icon="arrow_back"
+          aria-label="رجوع"
+        ></button>
+        <div class="run-toolbar__sep"></div>
+        <button class="run-icon-btn" type="button" data-icon="volume_up" aria-label="الصوت"></button
+        ><button class="run-icon-btn" type="button" data-icon="pause" aria-label="إيقاف"></button>
+      </nav>
+      <div class="run-toast run-toast--success show" style="inset-block-start: 16px">
+        <span data-icon="check_circle"></span>تمت المشاركة
+      </div>
+    </div>
+    <div class="stagebox" style="margin-block-start: 12px">
+      <div class="run-toast run-toast--error show" style="inset-block-start: 16px">
+        <span data-icon="error"></span>تعذّر النسخ
+      </div>
+      <div class="run-bubble show" style="left: 50%; top: 150px">
+        بسم الله<i class="run-bubble__dot run-bubble__dot--1"></i><i class="run-bubble__dot run-bubble__dot--2"></i>
+      </div>
+    </div>
+
+    <h2>الشريط العلوي وشرائح الحالة</h2>
+    <div class="stagebox">
+      <header class="run-topbar">
+        <div class="run-brand">العب مع <em>ناوي</em></div>
+        <div class="run-stats">
+          <div class="run-stat"><span class="run-stat__label">النقاط</span><b class="run-stat__value">120</b></div>
+          <div class="run-stat"><span class="run-stat__label">الأفضل</span><b class="run-stat__value">450</b></div>
+          <div class="run-stat run-stat--combo show">
+            <span class="run-stat__label">سلسلة</span><b class="run-stat__value">6</b>
+          </div>
+        </div>
+      </header>
+      <div class="run-hud">
+        <div class="run-hud__side">
+          <div class="run-chip run-chip--shield run-chip--always">
+            <canvas class="run-glyph" data-glyph="shield"></canvas><b>4ث</b>
+          </div>
+          <div class="run-chip run-chip--magnet run-chip--always">
+            <canvas class="run-glyph" data-glyph="magnet"></canvas><b>6ث</b>
+          </div>
+        </div>
+        <div class="run-hud__side">
+          <div class="run-chip run-chip--stars run-chip--always">
+            <canvas class="run-glyph" data-glyph="star"></canvas><b>12</b>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>بطاقة الحوار</h2>
+    <div class="stagebox" style="height: 300px">
+      <div class="run-overlay" style="background: transparent">
+        <div class="run-dialog">
+          <div class="run-dialog__mascot"></div>
+          <span class="run-dialog__star run-dialog__star--start" data-icon="star-fill"></span
+          ><span class="run-dialog__star run-dialog__star--end" data-icon="star-fill"></span>
+          <h1>رقم قياسي جديد!</h1>
+          <p>نتيجتك: <b>450</b> — الأفضل: <b>450</b></p>
+          <div class="run-badge"><span data-icon="emoji_events"></span>أحسنت!</div>
+        </div>
+      </div>
+    </div>
+    <script type="module">
+      import { icon, ICON_NAMES } from "./icons.js";
+      import { paintGlyph } from "../view/glyphs.js";
+      const names = ICON_NAMES;
+      document.getElementById("icons").innerHTML = names
+        .map(n => `<div class="cell">${icon(n)}<code>${n}</code></div>`)
+        .join("");
+      for (const el of document.querySelectorAll("[data-icon]"))
+        el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+      for (const c of document.querySelectorAll("[data-glyph]")) paintGlyph(c, c.dataset.glyph);
+      const names2 = [
+        "primary",
+        "on-primary",
+        "brand-text",
+        "ink",
+        "text",
+        "text-muted",
+        "paper",
+        "sunken",
+        "sky",
+        "danger",
+        "reward",
+        "success",
+        "badge-bg",
+        "badge-text",
+        "star"
+      ];
+      document.getElementById("colors").innerHTML = names2
+        .map(n => `<div class="sw"><i style="background:var(--run-color-${n})"></i><span>--run-color-${n}</span></div>`)
+        .join("");
+      const root = document.documentElement;
+      document.addEventListener("click", e => {
+        const a = e.target.closest("[data-act]")?.dataset.act;
+        if (a === "theme") root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        if (a === "dir") {
+          root.dir = root.dir === "rtl" ? "ltr" : "rtl";
+          root.lang = root.dir === "rtl" ? "ar" : "en";
+        }
+      });
+    </script>
+  </body>
+</html>

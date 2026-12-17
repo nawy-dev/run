@@ -1,0 +1,103 @@
+/* Top bar (.run-topbar, .run-brand, .run-stat) and status chips (.run-hud, .run-chip). Text sits on the sky: --run-color-text, AA. */
+.run-topbar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--run-z-chrome);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  padding: max(10px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px
+    max(14px, env(safe-area-inset-left));
+}
+.run-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nawy-space-2);
+  font: 900 1.0625rem/1 var(--run-font-ui);
+  white-space: nowrap;
+  color: var(--run-color-text);
+}
+.run-brand em {
+  font-style: normal;
+  color: var(--run-color-brand-text);
+}
+.run-brand .run-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.run-stats {
+  margin-inline-start: auto;
+  display: flex;
+  gap: var(--nawy-space-4);
+  align-items: baseline;
+  white-space: nowrap;
+}
+.run-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.run-stat__label {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  color: var(--run-color-text-muted);
+  margin-block-end: 3px;
+}
+.run-stat__value {
+  font: 400 0.8125rem/1 var(--run-font-pixel);
+  color: var(--run-color-text);
+  font-variant-numeric: tabular-nums;
+}
+.run-stat--combo {
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+.run-stat--combo.show {
+  opacity: 1;
+  transform: none;
+}
+.run-hud {
+  position: absolute;
+  inset-block-start: max(72px, calc(env(safe-area-inset-top) + 62px));
+  inset-inline: 14px;
+  z-index: var(--run-z-hud);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+.run-hud__side {
+  display: flex;
+  gap: var(--nawy-space-4);
+  flex-wrap: wrap;
+}
+.run-chip {
+  display: none;
+  align-items: center;
+  gap: var(--nawy-space-1);
+  font: 900 var(--nawy-font-size-sm)/1 var(--run-font-ui);
+  color: var(--run-color-text);
+}
+.run-chip.show,
+.run-chip--always {
+  display: inline-flex;
+}
+.run-chip--shield {
+  color: var(--run-color-brand-text);
+}
+.run-chip--magnet,
+.run-chip--stars {
+  color: var(--run-color-reward);
+}
+.run-chip b {
+  color: inherit;
+  font: 400 0.9em/1 var(--run-font-pixel);
+  font-variant-numeric: tabular-nums;
+}

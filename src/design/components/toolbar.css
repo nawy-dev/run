@@ -1,0 +1,31 @@
+/* .run-toolbar: floating pill with icon buttons and a .run-toolbar__sep divider. */
+.run-toolbar {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  inset-block-end: max(14px, env(safe-area-inset-bottom));
+  z-index: var(--run-z-chrome);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: var(--run-radius-pill);
+  background: var(--run-color-glass);
+  border: 1px solid var(--run-color-paper);
+  box-shadow: var(--run-shadow-soft);
+  pointer-events: auto;
+}
+.run-toolbar__sep {
+  width: 1px;
+  height: 22px;
+  margin-inline: 2px;
+  background: var(--run-color-ink);
+  opacity: 0.14;
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .run-toolbar {
+    inset-block-end: max(8px, env(safe-area-inset-bottom));
+    padding: 4px;
+    gap: 0;
+  }
+}

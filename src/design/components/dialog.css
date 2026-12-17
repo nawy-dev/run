@@ -1,0 +1,83 @@
+/* .run-overlay > .run-dialog: start / pause / game-over card with the Nawy portrait in .run-dialog__mascot. */
+.run-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--run-z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nawy-space-5);
+  text-align: center;
+  pointer-events: none;
+  background: var(--run-color-scrim);
+}
+.run-overlay.hidden {
+  display: none;
+}
+.run-dialog {
+  position: relative;
+  max-width: min(380px, 92vw);
+  padding: 58px var(--nawy-space-6) var(--nawy-space-5);
+  border-radius: var(--run-radius-card);
+  background: var(--run-color-paper);
+  border: var(--run-outline-width) solid var(--run-color-ink);
+  box-shadow: var(--run-shadow-card);
+  pointer-events: auto;
+}
+.run-dialog h1 {
+  margin: 0 0 var(--nawy-space-2);
+  font: 400 2.125rem/1.1 var(--run-font-display);
+  color: var(--run-color-ink);
+}
+.run-dialog p {
+  margin: 0;
+  color: var(--run-color-text-muted);
+  font: 750 var(--nawy-font-size-sm)/1.7 var(--run-font-ui);
+}
+.run-dialog p b {
+  color: var(--run-color-ink);
+  font: 400 0.95em var(--run-font-pixel);
+  font-variant-numeric: tabular-nums;
+}
+.run-dialog__mascot {
+  position: absolute;
+  inset-block-start: -50px;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--run-color-paper);
+  border: 4px solid var(--run-color-ink);
+  box-shadow: 0 5px 0 var(--run-color-ink);
+}
+.run-dialog__star {
+  position: absolute;
+  inset-block-start: -26px;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--run-color-star);
+}
+.run-dialog__star--start {
+  inset-inline-start: 18px;
+}
+.run-dialog__star--end {
+  inset-inline-end: 18px;
+}
+.run-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-block-start: 10px;
+  padding: 5px 14px;
+  border-radius: var(--run-radius-pill);
+  background: var(--run-color-badge-bg);
+  color: var(--run-color-badge-text);
+  font: 900 0.75rem/1.2 var(--run-font-ui);
+  border: 2px solid var(--run-color-ink);
+  box-shadow: 0 3px 0 var(--run-color-ink);
+}
+.run-badge .run-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}

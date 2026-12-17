@@ -1,0 +1,6 @@
+{
+  "source": "https://github.com/nawy-dev/design-system",
+  "commit": "ac89ffdea742b29d3f61985cc26b908ad9ecb83d",
+  "files": ["nawy-tokens.css", "nawy-tokens.json"],
+  "note": "Copied unchanged from tokens/tokens.css and tokens/tokens.json. Do not edit; game tokens live in run-tokens.css."
+}

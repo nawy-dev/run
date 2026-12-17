@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#c5e0f7" />
+    <meta name="description" content="العب مع ناوي: لعبة جري وقفز بسيطة، تشتغل بدون إنترنت." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>العب مع ناوي</title>
+    <link rel="preload" href="./fonts/cairo-ar-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./design/index.css" />
+  </head>
+  <body>
+    <div class="run-game">
+      <div class="run-stage" id="stage">
+        <canvas id="canvas" aria-label="مشهد اللعبة" role="img"></canvas>
+
+        <header class="run-topbar">
+          <div class="run-brand">العب مع <em>ناوي</em></div>
+          <div class="run-stats" aria-live="off">
+            <div class="run-stat">
+              <span class="run-stat__label">النقاط</span><b class="run-stat__value" id="score">0</b>
+            </div>
+            <div class="run-stat">
+              <span class="run-stat__label">الأفضل</span><b class="run-stat__value" id="best">0</b>
+            </div>
+            <div class="run-stat run-stat--combo" id="comboStat">
+              <span class="run-stat__label">سلسلة</span><b class="run-stat__value" id="combo">0</b>
+            </div>
+          </div>
+        </header>
+
+        <div class="run-hud">
+          <div class="run-hud__side">
+            <div class="run-chip run-chip--shield" id="shieldChip">
+              <canvas class="run-glyph" id="shieldGlyph" aria-hidden="true"></canvas><span class="run-sr-only">درع</span
+              ><b id="shieldTime">0</b>
+            </div>
+            <div class="run-chip run-chip--magnet" id="magnetChip">
+              <canvas class="run-glyph" id="magnetGlyph" aria-hidden="true"></canvas
+              ><span class="run-sr-only">مغناطيس</span><b id="magnetTime">0</b>
+            </div>
+          </div>
+          <div class="run-hud__side">
+            <div class="run-chip run-chip--stars run-chip--always" id="starsChip">
+              <canvas class="run-glyph" id="starsGlyph" aria-hidden="true"></canvas><span class="run-sr-only">نجوم</span
+              ><b id="stars">0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="run-overlay" id="overlay">
+          <div class="run-dialog" role="dialog" aria-labelledby="ovTitle">
+            <canvas class="run-dialog__mascot" id="ovNawy" width="168" height="168" aria-hidden="true"></canvas>
+            <span class="run-dialog__star run-dialog__star--start" data-icon="star-fill"></span>
+            <span class="run-dialog__star run-dialog__star--end" data-icon="star-fill"></span>
+            <h1 id="ovTitle">ناوي جاهز؟</h1>
+            <p id="ovText">اضغط في أي مكان عشان تبدأ</p>
+            <button type="button" class="run-btn" id="ovBtn">يلا نبدأ</button>
+            <button type="button" class="run-btn run-btn--secondary" id="ovShareBtn" data-icon="ios_share" hidden>
+              شارك نتيجتك
+            </button>
+          </div>
+        </div>
+
+        <div class="run-toast" id="toast" role="status" aria-live="polite"></div>
+        <div class="run-bubble" id="thought" aria-hidden="true">
+          <span id="thoughtText"></span>
+          <i class="run-bubble__dot run-bubble__dot--1"></i>
+          <i class="run-bubble__dot run-bubble__dot--2"></i>
+        </div>
+        <div class="run-hint" id="hint">اضغط للنط — Space / ↑</div>
+
+        <nav class="run-toolbar" aria-label="أدوات اللعبة">
+          <button type="button" class="run-icon-btn run-icon-btn--danger" id="exitBtn" aria-label="رجوع"></button>
+          <div class="run-toolbar__sep"></div>
+          <button type="button" class="run-icon-btn" id="muteBtn" aria-label="الصوت"></button>
+          <button type="button" class="run-icon-btn" id="pauseBtn" aria-label="إيقاف"></button>
+        </nav>
+
+        <div class="run-modal" id="shareModal">
+          <div class="run-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+            <button
+              type="button"
+              class="run-icon-btn run-icon-btn--close"
+              id="shareClose"
+              data-icon="close"
+              aria-label="إغلاق"
+            ></button>
+            <div class="run-sheet__header">
+              <h2 id="shareTitle">شارك نتيجتك</h2>
+              <p>خلّي أصحابك يجربوا يكسرون رقمك</p>
+            </div>
+            <div class="run-sheet__preview"><canvas id="shareCanvas" width="1080" height="1920"></canvas></div>
+            <div class="run-sheet__actions">
+              <button type="button" class="run-btn" id="shareStoryBtn" data-icon="photo_camera">شارك على ستوري</button>
+              <button type="button" class="run-btn run-btn--ghost" id="shareTextBtn" data-icon="chat">
+                شارك كرسالة
+              </button>
+              <button type="button" class="run-btn run-btn--ghost" id="shareDownloadBtn" data-icon="download">
+                احفظ الصورة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <noscript
+      ><p style="position: fixed; inset: 0; display: grid; place-items: center; font-family: sans-serif">
+        اللعبة محتاجة JavaScript.
+      </p></noscript
+    >
+    <script type="module" src="./main.js"></script>
+    <script>
+      // تسجيل الـ service worker (?sw=off بيوقفه وقت التطوير)
+      if ("serviceWorker" in navigator && !location.search.includes("sw=off")) {
+        addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+      }
+    </script>
+  </body>
+</html>

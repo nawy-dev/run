@@ -1,0 +1,65 @@
+/* Page and stage primitives. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  font-family: var(--run-font-numeric), var(--run-font-ui);
+  background: var(--run-color-sky);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+.run-game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.run-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.run-stage > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  image-rendering: auto;
+}
+.run-icon {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  display: inline-block;
+  fill: currentColor;
+  vertical-align: middle;
+}
+[dir="rtl"] .run-icon--mirror {
+  transform: scaleX(-1);
+}
+.run-glyph {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: block;
+  flex: none;
+}
+.run-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
