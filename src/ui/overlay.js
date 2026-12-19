@@ -1,4 +1,5 @@
 /* كارت الـ overlay (بدء/إيقاف/نهاية): عنوان ونص وزر وبورتريه ناوي — وحدة ES، بتدوّر على عناصرها بنفسها. */
+import { announce } from "./announce.js";
 import { icon } from "../design/icons.js";
 import { S } from "../engine/state.js";
 import { drawNawyPortrait } from "../view/portrait.js";
@@ -41,4 +42,7 @@ export function showOverlay(opt) {
     badge.append(document.createTextNode(opt.badge));
   } else if (badge) badge.remove();
   overlay.classList.remove("hidden");
+  announce(opt.title + ". " + ovText.textContent);
+  // التركيز على الزر الرئيسي عشان الكيبورد وقارئ الشاشة يبدأوا من هنا
+  ovBtn.focus({ preventScroll: true });
 }

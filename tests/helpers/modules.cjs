@@ -8,7 +8,7 @@ const LAYER = {
   engine: ["constants", "state", "util", "spawn", "update", "particles", "clouds"],
   platform: ["sound", "storage"],
   view: ["render", "sprites", "portrait", "resize", "share-card", "glyphs"],
-  ui: ["hud", "overlay", "input", "share-modal", "toast", "thought", "icons-init"],
+  ui: ["hud", "overlay", "input", "share-modal", "toast", "thought", "icons-init", "announce"],
   app: ["flow", "loop"]
 };
 const urlOf = {};

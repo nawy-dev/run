@@ -16,6 +16,7 @@ const pauseBtn = byId("pauseBtn");
 const exitBtn = byId("exitBtn");
 const hintEl = byId("hint");
 
+const shareModalOpen = () => byId("shareModal").classList.contains("open");
 let jumpHeld = false;
 export const isJumpHeld = () => jumpHeld;
 
@@ -83,6 +84,10 @@ export function initInput({ startGame, pauseGame, resumeGame }) {
   });
 
   window.addEventListener("keydown", e => {
+    if (shareModalOpen()) return; // نافذة المشاركة بتتحكم في الكيبورد بنفسها
+    const onButton = e.target instanceof HTMLElement && e.target.closest("button");
+    // Enter/Space على زر مركَّز بيفعّل الزر نفسه (مش بداية لعبة) إلا أثناء اللعب
+    if (onButton && S.state !== "playing" && (e.code === "Space" || e.code === "Enter")) return;
     if (e.code === "Space" || e.code === "ArrowUp" || e.code === "Enter") {
       e.preventDefault();
       if (e.repeat) return;

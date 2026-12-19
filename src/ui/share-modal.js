@@ -49,7 +49,9 @@ export function initShareModal({ showToast }) {
         combo: S.combo,
         isRecord: S.lastRunRecord
       });
+      opener = /** @type {HTMLElement} */ (document.activeElement);
       shareModal.classList.add("open");
+      shareStoryBtn.focus({ preventScroll: true });
 
       const token = ++shareBlobToken;
       cachedShareBlob = null;
@@ -63,9 +65,32 @@ export function initShareModal({ showToast }) {
       draw();
     }
   }
+  /** @type {HTMLElement | null} */
+  let opener = null;
   function closeShareModal() {
     shareModal.classList.remove("open");
+    (opener || ovShareBtn).focus({ preventScroll: true });
+    opener = null;
   }
+  // Escape يقفل النافذة، وTab بيلف جواها (dialog مودال)
+  shareModal.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      e.stopPropagation();
+      closeShareModal();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = /** @type {HTMLElement[]} */ ([...shareModal.querySelectorAll("button")]);
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
   ovShareBtn.addEventListener("click", e => {
     e.stopPropagation();
     openShareModal();

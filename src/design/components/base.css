@@ -63,3 +63,24 @@ body {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Keyboard focus: a visible two-tone ring on every control (WCAG 2.4.7); mouse and touch taps show none. */
+:focus-visible {
+  outline: var(--run-outline-width) solid var(--run-color-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--run-outline-width) + 2px) var(--run-color-paper);
+}
+canvas:focus-visible {
+  outline-offset: -6px;
+}
+
+/* Reduced motion: no transitions or animations; the game also drops screen shake (see app/loop.js). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

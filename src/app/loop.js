@@ -9,6 +9,7 @@ import { updateThoughtPos } from "../ui/thought.js";
 import { updateSunPos } from "../view/resize.js";
 
 let lastFrameTime = 0;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function frame(t) {
   requestAnimationFrame(frame);
@@ -43,6 +44,7 @@ function frame(t) {
   updateSunPos();
   updateThoughtPos();
 
+  if (reducedMotion.matches) S.shake = 0;
   S.shake *= Math.exp(-10 * dt);
   if (S.shake < 0.15) S.shake = 0;
 

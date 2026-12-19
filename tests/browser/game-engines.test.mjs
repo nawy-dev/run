@@ -94,3 +94,43 @@ for (const engine of engines) {
     }
   });
 }
+
+test("keyboard and screen-reader flow: focus moves to the dialog, Enter on a button does not start a run, Escape closes the share sheet", async () => {
+  const server = await serve();
+  const base = `http://localhost:${server.address().port}`;
+  const browser = await playwright.chromium.launch();
+  try {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto(`${base}/index.html`);
+    await page.waitForFunction(() => document.getElementById("canvas").width > 0);
+    await page.keyboard.press("Space"); // start; never jump, so Nawy hits the first obstacle
+    await page.waitForFunction(() => !document.getElementById("overlay").classList.contains("hidden"), null, {
+      timeout: 30000
+    });
+    const focused = await page.evaluate(() => document.activeElement && document.activeElement.id);
+    assert.equal(focused, "ovBtn", "focus lands on the dialog's main button");
+    const said = await page.waitForFunction(() => document.getElementById("announcer").textContent.length > 0);
+    assert.ok(said, "the result is announced to screen readers");
+    await page.waitForTimeout(600); // past the 500ms anti-tap guard
+    await page.focus("#ovShareBtn");
+    await page.keyboard.press("Enter");
+    await page.waitForSelector("#shareModal.open");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "shareStoryBtn", "focus moves into the sheet");
+    assert.equal(
+      await page.evaluate(
+        () =>
+          document.getElementById("ovTitle").textContent.length > 0 &&
+          !document.getElementById("overlay").classList.contains("hidden")
+      ),
+      true,
+      "Enter on the share button did not restart the game"
+    );
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.getElementById("shareModal").classList.contains("open"));
+    assert.equal(await page.evaluate(() => document.activeElement.id), "ovShareBtn", "focus returns to the opener");
+  } finally {
+    await browser.close();
+    await new Promise(r => server.close(r));
+  }
+});
